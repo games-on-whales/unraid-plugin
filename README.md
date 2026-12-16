@@ -19,8 +19,9 @@ clean rollback if anything goes wrong.
 ## Requirements
 
 - Unraid 6.12 or newer
-- The **Compose Manager** plugin (install from Community Applications first —
-  the GoW installer refuses to proceed without it)
+- Docker Compose (`docker compose`). Install **Compose Manager** or **Docker
+  Folders Modern** from Community Applications first. If using another
+  provider, ensure the command is available before GoW installs at boot.
 - A GPU that Wolf supports (Intel, AMD, or NVIDIA)
 - NVIDIA users: `nvidia_drm` must load with `modeset=1`. See
   [docs/FAQ.md](docs/FAQ.md) before installing — without modeset, Wolf will

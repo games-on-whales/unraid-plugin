@@ -136,14 +136,16 @@
 - Requires Unraid 6.12+
   </CHANGES>
 
-  <!-- Hard dependency: Compose Manager plugin must be installed first. -->
+  <!-- At boot, a provider may be registered before its CLI plugin is available. -->
   <FILE Run="/bin/bash">
     <INLINE>
-      if [ ! -f /boot/config/plugins/compose.manager.plg ]; then
+      if [ ! -f /boot/config/plugins/compose.manager.plg ] &amp;&amp;
+         [ ! -f /boot/config/plugins/unraid-docker-folders-modern.plg ] &amp;&amp;
+         ! docker compose version >/dev/null 2>&amp;1; then
         echo ""
         echo "-----------------------------------------------------------"
         echo " &name; has not been installed!"
-        echo " Install the 'Compose Manager' plugin from Community"
+        echo " Install Compose Manager or Docker Folders Modern from Community"
         echo " Applications first, then retry."
         echo "-----------------------------------------------------------"
         echo ""

@@ -7,7 +7,7 @@
 <Category>GameServers: MediaApp:Other</Category>
 <Name>Games on Whales</Name>
 <Description>
-Stream games and desktops from your Unraid server to any Moonlight client over your LAN or the internet. Deploys Wolf (the streaming server) and Wolf Den (the on-host launcher UI) via Docker Compose, with a Settings page for picking a GPU, choosing your appdata path, and starting/stopping the stack. Requires Unraid 6.12 or newer and the Compose Manager plugin.
+Stream games and desktops from your Unraid server to any Moonlight client over your LAN or the internet. Deploys Wolf (the streaming server) and Wolf Den (the on-host launcher UI) via Docker Compose, with a Settings page for picking a GPU, choosing your appdata path, and starting/stopping the stack. Requires Unraid 6.12 or newer and Docker Compose.
 </Description>
 <Project>https://github.com/games-on-whales/unraid-plugin</Project>
 <Overview>
@@ -20,8 +20,7 @@ NVIDIA users: please read the FAQ section on `nvidia_drm.modeset` before reporti
 <Date>2026-05-21</Date>
 <MinVer>6.12.0</MinVer>
 <Requires>
-The "Compose Manager" plugin must be installed first. The plugin install will refuse to proceed without it.
+Install Compose Manager or Docker Folders Modern first, or provide the docker compose command before GoW installs.
 </Requires>
-<RequiresFile>/boot/config/plugins/compose.manager.plg</RequiresFile>
 <Screenshot>https://raw.githubusercontent.com/games-on-whales/unraid-plugin/main/packages/settings-ui/root/usr/local/emhttp/plugins/gow/images/gow.png</Screenshot>
 </Containers>

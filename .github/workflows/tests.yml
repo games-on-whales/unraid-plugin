@@ -69,3 +69,6 @@ jobs:
 
       - name: NVIDIA driver-volume suite
         run: bash tests/nvidia-driver.sh
+
+      - name: Docker Compose provider and autostart checks
+        run: bash tests/compose.sh
