@@ -441,14 +441,14 @@ ${marker}
   }
 
   for i in \$(seq 1 60); do
-    if docker info >/dev/null 2>&1 && [ -f "\$GOW_COMPOSE_FILE" ] && gow_devices_ready; then
+    if docker info >/dev/null 2>&1 && docker compose version >/dev/null 2>&1 && [ -f "\$GOW_COMPOSE_FILE" ] && gow_devices_ready; then
       docker compose -f "\$GOW_COMPOSE_FILE" up -d >"\$GOW_AUTOSTART_LOG" 2>&1
       exit
     fi
     sleep 5
   done
 
-  echo "GoW auto-start timed out waiting for Docker, GPU devices, or \$GOW_COMPOSE_FILE" >"\$GOW_AUTOSTART_LOG"
+  echo "GoW auto-start timed out waiting for Docker, Docker Compose, GPU devices, or \$GOW_COMPOSE_FILE" >"\$GOW_AUTOSTART_LOG"
 ) &
 ${end_marker}
 EOF
